@@ -8,14 +8,12 @@ Sandbox Database Manager is composed of three separate components that require i
 
 _Sandbox Database Manager web app_ is a web application created with Microsoft ASP.NET MVC technology that provides the core functionality. Single instance of this component will need to be installed across your organization. _Sandbox Database Manager helper service_ is a windows service created with Microsoft .Net technology, it is not required to get the core database management functionality but it provides all the input into monitoring functions. You will need to install an instance of this service on each server you wish to monitor. _Sandbox Database Manager SQL Server database_ is a database provides the core functionality on SQL Server instance side. You will need to install an instance of a database on each database server instance you wish to be handled by Sandbox Database Manager. Your organization should have a working windows domain configured.
 
-<table style="height: 5px;" width="95%; tr { border-bottom: 1px solid black;}">
-<tbody>
-<tr>
-<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
-<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">It is possible setup Sandbox Database Manager without a working domain but installation instructions as of present will not be provided. A sound windows professional should be able to get by without it.</span></td>
-</tr>
-</tbody>
-</table>
+
+
+:information_source: | _It is possible setup Sandbox Database Manager without a working domain but installation instructions as of present will not be provided. A sound windows professional should be able to get by without it_.
+|:---|:---|
+
+
 
 ### **Software Requirements**
 
