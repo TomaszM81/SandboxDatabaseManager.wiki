@@ -43,7 +43,7 @@ An <em>SandboxDatabaseManagerServiceSetup.exe</em> setup installation file is l
 <h5><strong>Sandbox Database Manager helper service configuration file</strong></h5>
 Once the service is installed it is possible to customize monitored counters to suit specific needs by editing the <em>SandboxDatabaseManagerService.exe.config</em> configuration file in service installation location. The monitored performance counters are listed in <em>MonitoredCountersList </em>section of the configuration file<i>. </i>
 The supplied configuration file contains following sample commented out entries:
-<pre style="font-size: 11px;">&lt;MonitoredCountersList&gt;
+<pre style="font-size: 11px;"><MonitoredCountersList>
   &lt;&#33;--&lt;Counter CategoryName="Memory" CounterName="Available MBytes" InstanceName="" FriendlyName="Available RAM" DotNetFormatString="{0:F0} MB" ChartYAxisSufix=" MB" DivideRawCounterValueBy="" /&gt;
   &lt;Counter CategoryName="Processor" CounterName="% Processor Time" InstanceName="_Total" FriendlyName="CPU Usage" DotNetFormatString="{0:F0} %" ChartYAxisSufix=" %" DivideRawCounterValueBy="" /&gt;
   &lt;Counter CategoryName="PhysicalDisk" CounterName="Disk Bytes/sec" InstanceName="_Total" FriendlyName="Disk Transfer" DotNetFormatString="{0:F2} MB/s" ChartYAxisSufix=" MB/s" DivideRawCounterValueBy="1048576" /&gt;
