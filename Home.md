@@ -9,19 +9,12 @@ Sandbox Database Manager is composed of three separate components that require i
 _Sandbox Database Manager web app_ is a web application created with Microsoft ASP.NET MVC technology that provides the core functionality. Single instance of this component will need to be installed across your organization. _Sandbox Database Manager helper service_ is a windows service created with Microsoft .Net technology, it is not required to get the core database management functionality but it provides all the input into monitoring functions. You will need to install an instance of this service on each server you wish to monitor. _Sandbox Database Manager SQL Server database_ is a database provides the core functionality on SQL Server instance side. You will need to install an instance of a database on each database server instance you wish to be handled by Sandbox Database Manager. Your organization should have a working windows domain configured.
 
 <table style="height: 5px;" width="95%; tr { border-bottom: 1px solid black;}">
-
 <tbody>
-
 <tr>
-
-<td style="width: 20px; text-align: left; vertical-align: top;">[icon icon=icon-info-sign size=14px color=#548bf7]</td>
-
-<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">_It is possible setup Sandbox Database Manager without a working domain but installation instructions as of present will not be provided. A sound windows professional should be able to get by without it._</span></td>
-
+<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
+<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">It is possible setup Sandbox Database Manager without a working domain but installation instructions as of present will not be provided. A sound windows professional should be able to get by without it.</span></td>
 </tr>
-
 </tbody>
-
 </table>
 
 ### **Software Requirements**
@@ -58,9 +51,9 @@ The first recommended installation step is the database. the supplied _SandboxD
 
 <tr>
 
-<td style="width: 20px; text-align: left; vertical-align: top;">[icon icon=icon-info-sign size=14px color=#548bf7]</td>
+<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
 
-<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">_After execution the database should be available and listed on the server. The only login able to reach the database would be the sbLogin which only has select and execute permissions at database level. All operations are executed by stored procedures in context of sa special login that is set as an owner of the database (database has TRUSTWORTHY option enabled). Login sbLogin is not able to perform any server level activity directly._</span></td>
+<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">After execution the database should be available and listed on the server. The only login able to reach the database would be the sbLogin which only has select and execute permissions at database level. All operations are executed by stored procedures in context of sa special login that is set as an owner of the database (database has TRUSTWORTHY option enabled). Login sbLogin is not able to perform any server level activity directly.</span></td>
 
 </tr>
 
@@ -175,7 +168,7 @@ After every modification of configuration file it is required to restart the ser
 
 <tr>
 
-<td style="width: 20px; text-align: left; vertical-align: top;">[icon icon=icon-info-sign size=14px color=#548bf7]</td>
+<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
 
 <td style="text-align: left; vertical-align: top;">_<span style="color: #548bf7;">It is highly recommended to install helper service and monitor free hard drive space/quota free space on every server being used as a target of database restores. A counter/quota can then be associated with specific database server and used to display available free space in target server selection drop downs:</span>_ ![free space](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/free-space.jpg)</td>
 
@@ -211,9 +204,9 @@ It is required to have _.Net Framework 4.5.2_ or newer installed and registered
 
 <tr>
 
-<td style="width: 20px; text-align: left; vertical-align: top;">[icon icon=icon-info-sign size=14px color=#548bf7]</td>
+<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
 
-<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">_Sandbox Database Manager is periodically accessing file shares on remote locations to remove temporary database backup files (results of Copy Database functionality) therefore is it required to change the default app pool identity to make it run under a dedicated domain account which will be able to access and remove files from remote file shares (**CopyDatabaseNetworkSharePath **path specified for every server in web app configuration file)_</span></td>
+<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">Sandbox Database Manager is periodically accessing file shares on remote locations to remove temporary database backup files (results of Copy Database functionality) therefore is it required to change the default app pool identity to make it run under a dedicated domain account which will be able to access and remove files from remote file shares (**CopyDatabaseNetworkSharePath **path specified for every server in web app configuration file)</span></td>
 
 </tr>
 
