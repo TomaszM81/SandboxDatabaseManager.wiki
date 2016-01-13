@@ -1,8 +1,8 @@
 # My menu
-* [Home][home]
+* [User Guide][User Guide]
 * [Technical documentation][techdocs]
 * [User manual][usermanual]
 
-[home]: https://github.com/myproject/wiki/Home
+[User Guide]: https://github.com/mutobo/SandboxDatabaseManager/wiki/User-Guide
 [techdocs]: https://github.com/myproject/wiki/Technical-documentation
 [usermanual]: https://github.com/myproject/wiki/User-manual
