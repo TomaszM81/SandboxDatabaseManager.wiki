@@ -1,7 +1,3 @@
-[Link to Header](#User Guide)
-
-[Link to Header](#Copy Database)
-
 ## User Guide
 
 Sandbox Database Manager contains three sections of links that you may use to navigate within the tool ![guide1](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/guide11.jpg)  
