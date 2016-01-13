@@ -5,6 +5,4 @@ All monitored counters are available on left collapseable pane along with their 
 
 Sandbox Database Manager will keep counter values from the last hour in memory and use it to draw a default chart as you click on a counter name in the left pane.
 
-&nbsp;
-
-<img class="aligncenter wp-image-324 size-full" src="http://sandboxdatabasemanager.com/wp-content/uploads/2015/11/Monitoring.gif" alt="Monitoring" width="1280" height="877" />
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Monitoring.gif)
