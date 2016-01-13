@@ -2,13 +2,11 @@ Track Data Changes allows you to review/investigate row data changes on your san
 
 To use the feature you need to press <em>Track Data Changes... </em>button in the details view of a database you wish to track which takes you to the <em>Track Data Changes</em> screen. If tracking is not yet enabled for your database the only control available on the screen will be the <em>Enable Tracking</em> button. Pressing <em>Enable Tracking</em> button will immediately start a background task which enables tracking for all suitable tables in the database and once completed returns to the <em>Track Data Changes</em> screen. You might use <em>Enable Tracking</em> button to add tracking capabilities to any new tables introduced to the database.
 
-<img class="size-full wp-image-313 aligncenter" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Tracking_01.jpg" alt="Tracking_01" width="1280" height="303" />
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Tracking_01.jpg)
 
 After tracking has been enabled for your database the <em>Track Data Changes</em> screen will include additional components allowing you to retrieve tracking data.
 
-&nbsp;
-
-<img class="size-full wp-image-319 aligncenter" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Tracking_021.jpg" alt="Tracking_02" width="1280" height="508" />
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Tracking_021.jpg)
 
 Using the <em>List of tables to include </em>text box you can narrow down the returned tracking information only to predefined table list.
 
@@ -18,8 +16,4 @@ Using the <em>List of tables to include </em>text box you can narrow down the 
 
 <em>Show Changes </em>button will query the database and show tracking information.
 
-&nbsp;
-
-<img class="aligncenter wp-image-320 size-full" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Tracking.gif" alt="Tracking" width="1280" height="877" />
-
-&nbsp;
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Tracking.gif)
