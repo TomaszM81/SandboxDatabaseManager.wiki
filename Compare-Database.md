@@ -6,8 +6,4 @@ Like all task also the Compare Database is executing in the background and does 
 
 Internally each child thread is using a timeout threshold of 30 minutes for each thread performing the comparison between two tables.
 
-&nbsp;
-
-<img class="aligncenter wp-image-272 size-full" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/CompareDatabase.gif" alt="CompareDatabase" width="1280" height="877" />
-
-&nbsp;
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/CompareDatabase.gif)
