@@ -29,7 +29,7 @@ _Sandbox Database Manager web app_ is a web application created with Microsoft A
 
 ### **Installation and Configuration**
 
-The Sandbox Database Manager software installation package is a zip file which contains among other:
+The Sandbox Database Manager software is build from two solutions:
 
 *   **SandboxDatabaseManager** _(folder) - holds binaries and files for web application_
 *   **SandboxDatabaseManagerService** _(folder) - holds setup install file for helper service_
@@ -56,7 +56,12 @@ Sandbox Database Manager database holds both tool configuration and user access 
 
 *   **VersionColumnUpdateStatementPart -** _partial update statement used to populate values for columns specified in **VersionColumnSchemaTemplate.**_
 
-**Cutom restore database paths** The **RestorePathData** and ****RestorePathLog** **can be configured to reside under quota folder (requires [File Server Resource Manager](https://technet.microsoft.com/en-us/library/cc732431.aspx) Windows Server feature) so that other more critical databases are not affected by Sandbox Database Manager restores taking too much space. The quota free space can also be monitored and reported with help from Sandbox Database Manager helper service. **Custom columns on database listing grid** The **VersionColumnSchemaTemplate** and** VersionColumnUpdateStatementPart** can be used to provide custom columns to be displayed on database listing grids of web application. Those custom columns can be used to present anything but best practice would be to retrieve your product specific database version making it very useful for end users. For example to get following output:   ![CustomColumns](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/CustomColumns.jpg) Following values have been used for **VersionColumnSchemaTemplate** and **VersionColumnUpdateStatementPart** columns (provided here as update scripts ready to be executed)**:**
+**Cutom restore database paths** The **RestorePathData** and ****RestorePathLog** **can be configured to reside under quota folder (requires [File Server Resource Manager](https://technet.microsoft.com/en-us/library/cc732431.aspx) Windows Server feature) so that other more critical databases are not affected by Sandbox Database Manager restores taking too much space. The quota free space can also be monitored and reported with help from Sandbox Database Manager helper service. **Custom columns on database listing grid** The **VersionColumnSchemaTemplate** and** VersionColumnUpdateStatementPart** can be used to provide custom columns to be displayed on database listing grids of web application. Those custom columns can be used to present anything but best practice would be to retrieve your product specific database version making it very useful for end users. For example to get following output:   
+
+
+![](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/CustomColumns.jpg)
+
+Following values have been used for **VersionColumnSchemaTemplate** and **VersionColumnUpdateStatementPart** columns (provided here as update scripts ready to be executed)**:**
 
 <pre>UPDATE dbo.Configuration set VersionColumnSchemaTemplate = '[Data_Ver] NVARCHAR(10) NULL, [Schema_Ver] NVARCHAR(10) NULL';
 UPDATE dbo.Configuration set VersionColumnUpdateStatementPart = 
@@ -84,14 +89,15 @@ It is required to install and configure an instance of _Sandbox Database Manage
 
 Once the service is installed it is possible to customize monitored counters to suit specific needs by editing the _SandboxDatabaseManagerService.exe.config_ configuration file in service installation location. The monitored performance counters are listed in _MonitoredCountersList_ section of the configuration file_._ The supplied configuration file contains following sample commented out entries:
 
-<pre style="font-size: 11px;"><MonitoredCountersList>
-  <!--<Counter CategoryName="Memory" CounterName="Available MBytes" InstanceName="" FriendlyName="Available RAM" DotNetFormatString="{0:F0} MB" ChartYAxisSufix=" MB" DivideRawCounterValueBy="" />
-  <Counter CategoryName="Processor" CounterName="% Processor Time" InstanceName="_Total" FriendlyName="CPU Usage" DotNetFormatString="{0:F0} %" ChartYAxisSufix=" %" DivideRawCounterValueBy="" />
-  <Counter CategoryName="PhysicalDisk" CounterName="Disk Bytes/sec" InstanceName="_Total" FriendlyName="Disk Transfer" DotNetFormatString="{0:F2} MB/s" ChartYAxisSufix=" MB/s" DivideRawCounterValueBy="1048576" />
-  <Counter CategoryName="PhysicalDisk" CounterName="% Disk Time" InstanceName="_Total" FriendlyName="Disk Usage" DotNetFormatString="{0:F0} %" ChartYAxisSufix=" %" DivideRawCounterValueBy="1024" />
-  <Counter CategoryName="LogicalDisk" CounterName="Free MegaBytes" InstanceName="D:" FriendlyName="Disk D Free Space" DotNetFormatString="{0:F2} GB" ChartYAxisSufix=" GB" DivideRawCounterValueBy="1024" />
-  <Counter CategoryName="SQLServer:Buffer Manager" CounterName="Buffer cache hit ratio" InstanceName="" FriendlyName="Buff Cache Hit Ratio" DotNetFormatString="" ChartYAxisSufix="" DivideRawCounterValueBy="" />-->
-</MonitoredCountersList></pre>
+<pre style="font-size: 11px;">&lt;MonitoredCountersList&gt;
+&nbsp;&nbsp;&lt;!--&lt;Counter&nbsp;CategoryName="Memory"&nbsp;CounterName="Available&nbsp;MBytes"&nbsp;InstanceName=""&nbsp;FriendlyName="Available&nbsp;RAM"&nbsp;DotNetFormatString="{0:F0}&nbsp;MB"&nbsp;ChartYAxisSufix="&nbsp;MB"&nbsp;DivideRawCounterValueBy=""&nbsp;/&gt;
+&nbsp;&nbsp;&lt;Counter&nbsp;CategoryName="Processor"&nbsp;CounterName="%&nbsp;Processor&nbsp;Time"&nbsp;InstanceName="_Total"&nbsp;FriendlyName="CPU&nbsp;Usage"&nbsp;DotNetFormatString="{0:F0}&nbsp;%"&nbsp;ChartYAxisSufix="&nbsp;%"&nbsp;DivideRawCounterValueBy=""&nbsp;/&gt;
+&nbsp;&nbsp;&lt;Counter&nbsp;CategoryName="PhysicalDisk"&nbsp;CounterName="Disk&nbsp;Bytes/sec"&nbsp;InstanceName="_Total"&nbsp;FriendlyName="Disk&nbsp;Transfer"&nbsp;DotNetFormatString="{0:F2}&nbsp;MB/s"&nbsp;ChartYAxisSufix="&nbsp;MB/s"&nbsp;DivideRawCounterValueBy="1048576"&nbsp;/&gt;
+&nbsp;&nbsp;&lt;Counter&nbsp;CategoryName="PhysicalDisk"&nbsp;CounterName="%&nbsp;Disk&nbsp;Time"&nbsp;InstanceName="_Total"&nbsp;FriendlyName="Disk&nbsp;Usage"&nbsp;DotNetFormatString="{0:F0}&nbsp;%"&nbsp;ChartYAxisSufix="&nbsp;%"&nbsp;DivideRawCounterValueBy="1024"&nbsp;/&gt;
+&nbsp;&nbsp;&lt;Counter&nbsp;CategoryName="LogicalDisk"&nbsp;CounterName="Free&nbsp;MegaBytes"&nbsp;InstanceName="D:"&nbsp;FriendlyName="Disk&nbsp;D&nbsp;Free&nbsp;Space"&nbsp;DotNetFormatString="{0:F2}&nbsp;GB"&nbsp;ChartYAxisSufix="&nbsp;GB"&nbsp;DivideRawCounterValueBy="1024"&nbsp;/&gt;
+&nbsp;&nbsp;&lt;Counter&nbsp;CategoryName="SQLServer:Buffer&nbsp;Manager"&nbsp;CounterName="Buffer&nbsp;cache&nbsp;hit&nbsp;ratio"&nbsp;InstanceName=""&nbsp;FriendlyName="Buff&nbsp;Cache&nbsp;Hit&nbsp;Ratio"&nbsp;DotNetFormatString=""&nbsp;ChartYAxisSufix=""&nbsp;DivideRawCounterValueBy=""&nbsp;/&gt;--&gt;
+&lt;/MonitoredCountersList&gt;</pre>
+
 
 Each counter must be represented as a separate Counter element with following attributes:
 
@@ -115,9 +121,9 @@ Each counter must be represented as a separate Counter element with following at
 
 _MonitoredFSRMQuotaList_ configuration section can be used to monitor quota free space of specific folders.  Folders must be configured with quota using [File Server Resource Manager](https://technet.microsoft.com/en-us/library/cc732431.aspx) Windows Server feature. The _FSRM quota monitoring _can be used if it is desired to restore all the non-critical sandbox databases in a specific folder under hard quota limit and at the same time keep all remaining ordinary databases unaffected by lack of free space caused by sandbox restores. _MonitoredFSRMQuotaList_ section with commented out sample entry:
 
-<pre style="font-size: 11px;"><MonitoredFSRMQuotaList>
-  <!--<MonitoredFSRMQuota FSRMQuotaFolder="C:\SandboxDatabases" FriendlyName="Sandbox Free" DotNetFormatString="{0:F2} GB" ChartYAxisSufix=" GB" DivideRawValueBy="1073741824" LowWarningValue="" HighWarningValue="" />-->
-</MonitoredFSRMQuotaList></pre>
+<pre style="font-size: 11px;">&lt;MonitoredFSRMQuotaList&gt;
+&nbsp;&nbsp;&lt;!--&lt;MonitoredFSRMQuota&nbsp;FSRMQuotaFolder="C:\SandboxDatabases"&nbsp;FriendlyName="Sandbox&nbsp;Free"&nbsp;DotNetFormatString="{0:F2}&nbsp;GB"&nbsp;ChartYAxisSufix="&nbsp;GB"&nbsp;DivideRawValueBy="1073741824"&nbsp;LowWarningValue=""&nbsp;HighWarningValue=""&nbsp;/&gt;--&gt;
+&lt;/MonitoredFSRMQuotaList&gt;</pre>
 
 Each quota folder entry must be represented as separate MonitoredFSRMQuota element with following attributes:
 
@@ -137,26 +143,20 @@ Each quota folder entry must be represented as separate MonitoredFSRMQuota elem
 
   _Sandbox Database Manager helper service_ uses TCP port 9087 by default, the port number can be altered by modifying following entry in configuration file:
 
-<pre style="font-size: 11px;"><appSettings> 
-   <add key="TCP_Port_Num" value="9087"/>
-</appSettings></pre>
+<pre style="font-size: 11px;">&lt;appSettings&gt; 
+   &lt;add key="TCP_Port_Num" value="9087"/&gt;
+&lt;/appSettings&gt;</pre>
 
 After every modification of configuration file it is required to restart the service and check log file for possible configuration errors.
 
 <table style="height: 5px;" width="95%">
 
 <tbody>
-
 <tr>
-
 <td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
-
 <td style="text-align: left; vertical-align: top;">_<span style="color: #548bf7;">It is highly recommended to install helper service and monitor free hard drive space/quota free space on every server being used as a target of database restores. A counter/quota can then be associated with specific database server and used to display available free space in target server selection drop downs:</span>_ ![free space](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/free-space.jpg)</td>
-
 </tr>
-
 </tbody>
-
 </table>
 
 #### **Sandbox Database Manager web app**
@@ -231,11 +231,11 @@ The _Web.config_ file of Sandbox Database Manager web app needs to include all d
 
   **MonitoredServersList** MonitoredServersList section contains information about all the installations of helper service with remote addresses and friendly names used as machine identifiers. For each monitored server a **Server** element will need to be provided. The **FriendlyName **tag will provide friendly server name to be used on web tool user interface while the **RemoteAddress** will specify helper service network location. Sample commented out entries are provided in configuration file as reference.
 
-<pre style="font-size: 11px;"><MonitoredServersList>
-  <!--<Server FriendlyName="DBSRV01" RemoteAddress="net.tcp://localhost:9087/SandboxDatabaseManagerService"/>
-  <Server FriendlyName="PROD_DBSRV01" RemoteAddress="net.tcp://192.168.0.17:9087/SandboxDatabaseManagerService"/>
-  <Server FriendlyName="PROD_DBSRV02" RemoteAddress="net.tcp://192.168.0.18:9087/SandboxDatabaseManagerService"/>-->
-</MonitoredServersList></pre>
+<pre style="font-size: 11px;">&lt;MonitoredServersList&gt;
+  &lt;!--&lt;Server FriendlyName="DBSRV01" RemoteAddress="net.tcp://localhost:9087/SandboxDatabaseManagerService"/&gt;
+  &lt;Server FriendlyName="PROD_DBSRV01" RemoteAddress="net.tcp://192.168.0.17:9087/SandboxDatabaseManagerService"/&gt;
+  &lt;Server FriendlyName="PROD_DBSRV02" RemoteAddress="net.tcp://192.168.0.18:9087/SandboxDatabaseManagerService"/&gt;--&gt;
+&lt;/MonitoredServersList&gt;</pre>
 
   **DatabaseServersList** DatabaseServersList section contains information about all database server installations that are available from withing the web app. An additional administrative step is required to create and configure network shares for each database server being a part of Sandbox Database Manager infrastructure. The network share paths will be listed in specific entries of DatabaseServersList section as **CopyDatabaseNetworkSharePath** and **BackupDatabaseNetworkSharePath** attributes. The **CopyDatabaseNetworkSharePath** path is used by copy database function as target path to create temporary full database backups, restore from those backup and finally remove backup files. Database server selected as a source of the copied database will write a backup file into **CopyDatabaseNetworkSharePath **location of another server selected as a target. It is important to understand that all SQL Servers (the accounts running SQL Server processes to be more precise) taking part in Sandbox Database Manager infrastructure must be able to write and read files to all **CopyDatabaseNetworkSharePath **paths specified for every server. Also the account running the web application pool itself must be able to access and remove files from every **CopyDatabaseNetworkSharePath **path, this is required as the Sandbox Database Manager web app is responsible for removing temporary backup files once no longer needed. The **BackupDatabaseNetworkSharePath **is used by backup database function as target path to create a full database backup file. Database server selected as a source of the copied database will write a backup file into **BackupDatabaseNetworkSharePath **location of another server selected as a target. Here also write/read permissions are required to be added to accounts running SQL Server processes. Given the permission requirements for **CopyDatabaseNetworkSharePath** and **BackupDatabaseNetworkSharePath** shares it is best practice to run all SQL Servers on the same dedicated domain level service account. If it is not possible to achieve that the workaround would be to use Windows Credential Manager and configure credentials for remote locations to be used by local account running SQL Server. If your SQL Server installation is running under Local System or Network Service account it can still access network resources under special <domain name>\<computer name>$ account (assuming your server is part of domain). Each database server is represented as separate _server _entry with following attributes:
 
@@ -257,19 +257,19 @@ The _Web.config_ file of Sandbox Database Manager web app needs to include all d
 
 Sample commented out entries are provided in configuration file as reference.
 
-<pre style="font-size: 11px;">  <DatabaseServersList>
-    <!--<Server Name="DBSRV01" ConnectionString="Data Source=TOMEK-PC;Initial Catalog=SandboxDatabaseManagerDB;User ID=sbLogin;Password=sbLogin" IsPrimary="true" MonitoredServerFriendlyNameForFreeSpace="DBSRV01" MonitoredServerCounterFriendlyNameForFreeSpace="Disk D Free Space" CopyDatabaseNetworkSharePath="\\192.168.0.9\TargetFolder" BackupDatabaseNetworkSharePath="\\192.168.0.9\TargetBackupFolder" UseForBackupFileScan="true"/>
-    <Server Name="DBSRV_INT01" ConnectionString="Data Source=TOMEK-PC\TERTIARY;Initial Catalog=SandboxDatabaseManager;User ID=sbLogin;Password=sbLogin" IsPrimary="false" MonitoredServerFriendlyNameForFreeSpace="DBSRV01" MonitoredServerCounterFriendlyNameForFreeSpace="Disk D Free Space" CopyDatabaseNetworkSharePath="\\192.168.0.9\TargetFolder" BackupDatabaseNetworkSharePath="\\192.168.0.9\TargetBackupFolder_Another" UseForBackupFileScan="false" />
-    <Server Name="PROD_DBSRV01" ConnectionString="Data Source=192.168.0.17;Initial Catalog=SandboxDatabaseManager;User ID=sbLogin;Password=sbLogin" IsPrimary="false" MonitoredServerFriendlyNameForFreeSpace="PROD_DBSRV01" MonitoredServerCounterFriendlyNameForFreeSpace="Disk C Free Space" CopyDatabaseNetworkSharePath="\\192.168.0.17\TargetFolder" BackupDatabaseNetworkSharePath="\\192.168.0.17\TargetBackupFolder" UseForBackupFileScan="false"/>
-    <Server Name="PROD_DBSRV02" ConnectionString="Data Source=192.168.0.18;Initial Catalog=SandboxDatabaseManager;User ID=sbLogin;Password=sbLogin" IsPrimary="false" MonitoredServerFriendlyNameForFreeSpace="PROD_DBSRV02" MonitoredServerCounterFriendlyNameForFreeSpace="Disk C Free Space" CopyDatabaseNetworkSharePath="\\192.168.0.18\TargetFolder" BackupDatabaseNetworkSharePath="\\192.168.0.18\TargetBackupFolder" UseForBackupFileScan="false"/>-->
-  </DatabaseServersList></pre>
+<pre style="font-size: 11px;">&nbsp;&nbsp;&lt;DatabaseServersList&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--&lt;Server&nbsp;Name="DBSRV01"&nbsp;ConnectionString="Data&nbsp;Source=TOMEK-PC;Initial&nbsp;Catalog=SandboxDatabaseManagerDB;User&nbsp;ID=sbLogin;Password=sbLogin"&nbsp;IsPrimary="true"&nbsp;MonitoredServerFriendlyNameForFreeSpace="DBSRV01"&nbsp;MonitoredServerCounterFriendlyNameForFreeSpace="Disk&nbsp;D&nbsp;Free&nbsp;Space"&nbsp;CopyDatabaseNetworkSharePath="\\192.168.0.9\TargetFolder"&nbsp;BackupDatabaseNetworkSharePath="\\192.168.0.9\TargetBackupFolder"&nbsp;UseForBackupFileScan="true"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Server&nbsp;Name="DBSRV_INT01"&nbsp;ConnectionString="Data&nbsp;Source=TOMEK-PC\TERTIARY;Initial&nbsp;Catalog=SandboxDatabaseManager;User&nbsp;ID=sbLogin;Password=sbLogin"&nbsp;IsPrimary="false"&nbsp;MonitoredServerFriendlyNameForFreeSpace="DBSRV01"&nbsp;MonitoredServerCounterFriendlyNameForFreeSpace="Disk&nbsp;D&nbsp;Free&nbsp;Space"&nbsp;CopyDatabaseNetworkSharePath="\\192.168.0.9\TargetFolder"&nbsp;BackupDatabaseNetworkSharePath="\\192.168.0.9\TargetBackupFolder_Another" UseForBackupFileScan="false" /&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Server&nbsp;Name="PROD_DBSRV01"&nbsp;ConnectionString="Data&nbsp;Source=192.168.0.17;Initial&nbsp;Catalog=SandboxDatabaseManager;User&nbsp;ID=sbLogin;Password=sbLogin"&nbsp;IsPrimary="false"&nbsp;MonitoredServerFriendlyNameForFreeSpace="PROD_DBSRV01"&nbsp;MonitoredServerCounterFriendlyNameForFreeSpace="Disk&nbsp;C&nbsp;Free&nbsp;Space"&nbsp;CopyDatabaseNetworkSharePath="\\192.168.0.17\TargetFolder"&nbsp;BackupDatabaseNetworkSharePath="\\192.168.0.17\TargetBackupFolder" UseForBackupFileScan="false"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;Server&nbsp;Name="PROD_DBSRV02"&nbsp;ConnectionString="Data&nbsp;Source=192.168.0.18;Initial&nbsp;Catalog=SandboxDatabaseManager;User&nbsp;ID=sbLogin;Password=sbLogin"&nbsp;IsPrimary="false"&nbsp;MonitoredServerFriendlyNameForFreeSpace="PROD_DBSRV02"&nbsp;MonitoredServerCounterFriendlyNameForFreeSpace="Disk&nbsp;C&nbsp;Free&nbsp;Space"&nbsp;CopyDatabaseNetworkSharePath="\\192.168.0.18\TargetFolder"&nbsp;BackupDatabaseNetworkSharePath="\\192.168.0.18\TargetBackupFolder" UseForBackupFileScan="false"/&gt;--&gt;
+&nbsp;&nbsp;&lt;/DatabaseServersList&gt;</pre>
 
   **DatabaseBackupFileLocationsList** DatabaseBackupFileLocationsList section contains additional paths to be used as a source of database backup files. Only read access is required to those locations by all accounts running SQL Server processes as Sandbox Database Manager is only able to restore from those locations. Each path is represented as **FileLocation** element with **Name **attribute to provide a user friendly name and **Path** attribute to provide a UNC path. Sample commented out entries are provided in configuration file as reference.
 
-<pre style="font-size: 11px;">  <DatabaseBackupFileLocationsList>
-    <!--<FileLocation Name="Custom Location 2" Path="\\TOMEK-PC\TargetBackupFolder_Override"/>
-    <FileLocation Name="TargetBackupFolder_CustomLocation" Path="\\TOMEK-PC\TargetBackupFolder_CustomLocation"/>-->
-  </DatabaseBackupFileLocationsList></pre>
+<pre style="font-size: 11px;">&nbsp;&nbsp;&lt;DatabaseBackupFileLocationsList&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;!--&lt;FileLocation&nbsp;Name="Custom&nbsp;Location&nbsp;2"&nbsp;Path="\\TOMEK-PC\TargetBackupFolder_Override"/&gt;
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;FileLocation&nbsp;Name="TargetBackupFolder_CustomLocation"&nbsp;Path="\\TOMEK-PC\TargetBackupFolder_CustomLocation"/&gt;--&gt;
+&nbsp;&nbsp;&lt;/DatabaseBackupFileLocationsList&gt;</pre>
 
 ### **User Access Configuration**
 
