@@ -4,4 +4,6 @@ _Personal Tasks_ section list your recent background tasks along with their exec
 *   Review the **_Results_** from some tasks (like _Compare Database_ or _Search Data_)
 *   _**Remove**_ the task from listing.
 
-Sandbox Database Manager will keep up to 15 recent tasks in memory removing the older ones.   ![PersonalTasks](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/PersonalTasks.jpg)
+Sandbox Database Manager will keep up to 15 recent tasks in memory removing the older ones.   
+
+![PersonalTasks](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/PersonalTasks.jpg)
