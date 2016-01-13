@@ -1,4 +1,4 @@
-Sandbox Database Manager contains three sections of links that you may use to navigate within the tool 
+Sandbox Database Manager contains three sections of links that you may use to navigate within the tool.
 
 ![guide1](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/guide11.jpg)  
 
