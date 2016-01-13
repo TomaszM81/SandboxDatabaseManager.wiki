@@ -2,6 +2,4 @@ Search Data functionality will allow you to locate a database with specific data
 
 To use the feature simply navigate to <em>Search Data</em> section, specify custom filtering options for servers and databases to investigate and write a <em>SQL Select Statement</em> to execute. Depending on your permission not all servers/databases might be available for you to search. After pressing <em>Search </em>button a specialized background task will use its parallel execution capabilities to query all available databases and present aggregated result. From that point since you know the database location and name you might use <em>Copy Database</em> functionality to create a copy of the one db you were looking for.
 
-&nbsp;
-
-<img class="aligncenter wp-image-266 size-full" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/SearchData.gif" alt="SearchData" width="1280" height="877" />
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/SearchData.gif)
