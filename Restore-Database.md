@@ -4,4 +4,4 @@ In order to restore a database from backup file first thing to do is to locate t
 
 &nbsp;
 
-<img class="aligncenter wp-image-262 size-full" src="http://sandboxdatabasemanager.com/wp-content/uploads/2015/11/Restore-Database.gif" alt="Restore Database" />
+<img class="aligncenter wp-image-262 size-full" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Restore-Database.gif" alt="Restore Database" />
