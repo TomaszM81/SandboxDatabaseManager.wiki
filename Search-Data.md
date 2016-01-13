@@ -4,4 +4,4 @@ To use the feature simply navigate to <em>Search Data</em> section, specify cust
 
 &nbsp;
 
-<img class="aligncenter wp-image-266 size-full" src="http://sandboxdatabasemanager.com/wp-content/uploads/2015/11/SearchData.gif" alt="SearchData" width="1280" height="877" />
+<img class="aligncenter wp-image-266 size-full" src="https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/SearchData.gif" alt="SearchData" width="1280" height="877" />
