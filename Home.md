@@ -56,8 +56,13 @@ Sandbox Database Manager database holds both tool configuration and user access 
 
 *   **VersionColumnUpdateStatementPart -** _partial update statement used to populate values for columns specified in **VersionColumnSchemaTemplate.**_
 
-**Cutom restore database paths** The **RestorePathData** and ****RestorePathLog** **can be configured to reside under quota folder (requires [File Server Resource Manager](https://technet.microsoft.com/en-us/library/cc732431.aspx) Windows Server feature) so that other more critical databases are not affected by Sandbox Database Manager restores taking too much space. The quota free space can also be monitored and reported with help from Sandbox Database Manager helper service. **Custom columns on database listing grid** The **VersionColumnSchemaTemplate** and** VersionColumnUpdateStatementPart** can be used to provide custom columns to be displayed on database listing grids of web application. Those custom columns can be used to present anything but best practice would be to retrieve your product specific database version making it very useful for end users. For example to get following output:   
+**Cutom restore database paths** 
 
+The **RestorePathData** and **RestorePathLog** can be configured to reside under quota folder (requires [File Server Resource Manager](https://technet.microsoft.com/en-us/library/cc732431.aspx) Windows Server feature) so that other more critical databases are not affected by Sandbox Database Manager restores taking too much space. The quota free space can also be monitored and reported with help from Sandbox Database Manager helper service. 
+
+**Custom columns on database listing grid** 
+
+The **VersionColumnSchemaTemplate** and** VersionColumnUpdateStatementPart** can be used to provide custom columns to be displayed on database listing grids of web application. Those custom columns can be used to present anything but best practice would be to retrieve your product specific database version making it very useful for end users. For example to get following output:   
 
 ![](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/CustomColumns.jpg)
 
@@ -149,15 +154,8 @@ Each quota folder entry must be represented as separate MonitoredFSRMQuota elem
 
 After every modification of configuration file it is required to restart the service and check log file for possible configuration errors.
 
-<table style="height: 5px;" width="95%">
-
-<tbody>
-<tr>
-<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
-<td style="text-align: left; vertical-align: top;">_<span style="color: #548bf7;">It is highly recommended to install helper service and monitor free hard drive space/quota free space on every server being used as a target of database restores. A counter/quota can then be associated with specific database server and used to display available free space in target server selection drop downs:</span>_ ![free space](http://sandboxdatabasemanager.com/wp-content/uploads/2015/10/free-space.jpg)</td>
-</tr>
-</tbody>
-</table>
+:information_source: | It is highly recommended to install helper service and monitor free hard drive space/quota free space on every server being used as a target of database restores. A counter/quota can then be associated with specific database server and used to display available free space in target server selection drop downs on the UI.
+|:---|:---|
 
 #### **Sandbox Database Manager web app**
 
@@ -179,39 +177,13 @@ It is required to have _.Net Framework 4.5.2_ or newer installed and registered
 
 5\. Now you should have focus onto your newly created web app. Next you will configure Windows Authentication on the right pane. 6\. On the right pane open up the Authentication node under IIS section. 7\. In the Authentication node leave only Windows Authentication enabled. 8\. Next you will need to change the identity used by app pool. You will need to use some dedicated domain account. Remember to provide sufficient privileges to access SandboxDatabaseManager folder (_full control_) as well as remote locations _(**CopyDatabaseNetworkSharePath **path specified for every server in web app configuration file, full control)_.
 
-<table style="height: 5px;" width="95%">
-
-<tbody>
-
-<tr>
-
-<td style="width: 20px; text-align: left; vertical-align: top;">:information_source:</td>
-
-<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">Sandbox Database Manager is periodically accessing file shares on remote locations to remove temporary database backup files (results of Copy Database functionality) therefore is it required to change the default app pool identity to make it run under a dedicated domain account which will be able to access and remove files from remote file shares (**CopyDatabaseNetworkSharePath **path specified for every server in web app configuration file)</span></td>
-
-</tr>
-
-</tbody>
-
-</table>
+:information_source: | Sandbox Database Manager is periodically accessing file shares on remote locations to remove temporary database backup files (results of Copy Database functionality) therefore is it required to change the default app pool identity to make it run under a dedicated domain account which will be able to access and remove files from remote file shares (**CopyDatabaseNetworkSharePath **path specified for every server in web app configuration file).
+|:---|:---|
 
   9\. On the left pane you will need to select the _Application Pools_ node and next on right pane right click and select _Advanced Settings..._ of the pool you have hosted web app at point 4. 10\. On the _Advanced Settings..._ screenyou will provide the credentials of your selected domain account in Identity field under Process Model section. 11\. While on the _Advanced Settings..._ screen you will also make some adjustments to the pool in order to stop it from recycling.
 
-<table style="height: 5px;" width="95%">
-
-<tbody>
-
-<tr>
-
-<td style="width: 20px; text-align: left; vertical-align: top;">[icon icon=icon-info-sign size=14px color=#548bf7]</td>
-
-<td style="text-align: left; vertical-align: top;"><span style="color: #548bf7;">_Sandbox Database Manager is periodically querying remote installations of helper service to get readings from performance counters. The counter values are stored at database level for later analysis. If you do not change the recycle settings IIS will shut down Sandbox Database Manager web app pool after some period of inactivity stopping this process. This will cause gaps in performance readings on chars rendered by monitoring feature._</span></td>
-
-</tr>
-
-</tbody>
-
-</table>
+:information_source: | Sandbox Database Manager is periodically querying remote installations of helper service to get readings from performance counters. The counter values are stored at database level for later analysis. If you do not change the recycle settings IIS will shut down Sandbox Database Manager web app pool after some period of inactivity stopping this process. This will cause gaps in performance readings on chars rendered by monitoring feature.
+|:---|:---|
 
   12\. Following settings need to be changed to stop app pool from recycling:
 
