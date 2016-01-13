@@ -3,10 +3,11 @@ Backup Database functionality will allow you to create a database backup for a s
 ![Backup Database Details](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/Backup-Database-Details.jpg)
 
 *   _Backup File Description_ field will allow you to specify short information added directly to backup file name.
-*   _Backup Comment _field holds the comment added internally to SQL Server backup file.
+*   _Backup Comment_ field holds the comment added internally to SQL Server backup file.
 *   _Backup Destination_ drop down will allow you to pick from one of the available destination locations (depending on your permissions not all locations might be available).
 
-| [icon icon=icon-info-sign size=14px color=#548bf7] | <span style="color: #548bf7;">_There is a possibility to manually specify custom backup file location and name but this requires a specific permissions for your account within Sandbox Database Manager tool, contact your administrator if such functionality is required_</span> |
+:information_source: | _There is a possibility to manually specify custom backup file location and name but this requires a specific permissions for your account within Sandbox Database Manager tool, contact your administrator if such functionality is required_.
+|:---|:---|
 
 Pressing the Backup Database button will start the backup operation in the background.   
 
