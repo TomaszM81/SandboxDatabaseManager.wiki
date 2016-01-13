@@ -140,9 +140,9 @@ Each quota folder entry must be represented as separate MonitoredFSRMQuota elem
 
 *   **DivideRawValueBy** - _a custom integer value used to divide raw readings of quota values before reporting, can be used to convert units, empty if not used_
 
-*   **LowWarningValue** - _a custom integer value to be used as a low warning threshold for quota values, if configured and retrieved quota value is lower than LowWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the quota value will be reported in red color on left pane of web tool making it easy to spot_, _empty string if not used___
+*   **LowWarningValue** - _a custom integer value to be used as a low warning threshold for quota values, if configured and retrieved quota value is lower than LowWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the quota value will be reported in red color on left pane of web tool making it easy to spot, empty string if not used_
 
-*   **HighWarningValue** - _a custom integer value to be used as a high warning threshold for quota values, if configured and retrieved quota value is higher than HighWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the quota value will be reported in red color on left pane of web tool making it easy to spot_, _empty string if not used___
+*   **HighWarningValue** - _a custom integer value to be used as a high warning threshold for quota values, if configured and retrieved quota value is higher than HighWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the quota value will be reported in red color on left pane of web tool making it easy to spot, empty string if not used_
 
   _Sandbox Database Manager helper service_ uses TCP port 9087 by default, the port number can be altered by modifying following entry in configuration file:
 
