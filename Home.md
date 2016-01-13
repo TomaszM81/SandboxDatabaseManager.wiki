@@ -247,113 +247,18 @@ Sample commented out entries are provided in configuration file as reference.
 
 If Sandbox Database Manager has already been correctly installed and configured the only remaining action item would be to configure user access and permissions. User access configuration is stored at Sandbox Database Manager database level in **dbo.Users** table. An instance of **dbo.Users** table is only responsible for user access configuration regarding hosting SQL Server instance. Each row within the table represents access permissions for one user. The table includes two special columns with **PrimaryOnly **prefix which are only considered if a particular server has been marked with **IsPrimary** attribute set to **true** in **DatabaseServersList** section of web application configuration file. Table structure with column explanations:
 
-<table style="height: 333px; border-color: #d6d6d6;" border="0" width="100%" cellspacing="0" cellpadding="3">
 
-<tbody>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">**Name**</td>
-
-<td style="width: 120px; vertical-align: top;">**Data Type**</td>
-
-<td style="vertical-align: top;">**Description**</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">ID</td>
-
-<td style="width: 120px; vertical-align: top;">INT</td>
-
-<td>_Auto-generated identity key column._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">DomainUserName</td>
-
-<td style="width: 120px; vertical-align: top;">NVARCHAR(128)</td>
-
-<td>_Full domain user name in convention Domain\User as identified by web application. A login for the same domain user should be created on SQL Server instance level (More info bellow *)._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">PrimaryOnlyHasSandboxDatabaseManagerAccessPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user has access to the Sandbox Database Manager web application. Does not hold any other permissions. Only considered if a particular server is marked as **IsPrimary = true**._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">PrimaryOnlyHasOverwriteBackupDestinationPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user can specify database backup file manually, SQL Server service account will have to be able to access provided path with write permissions. Only considered if a particular server is marked as **IsPrimary = true**._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">HasCopyAndSearchFromPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user is able to take copies and search databases hosted on this server, this is a prerequisite for HasBackupFromPermission as the server will not be listed on the database selection pages._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">HasBackupFromPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user is able to perform backups of databases hosted on this server._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">HasRestoreFromPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user is able to restore from backup files hosted on this server._</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">HasRestoreToPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user is able to restore onto this server from backup files or use this server as a target for storing database copies  _(More info bellow **).__</td>
-
-</tr>
-
-<tr style="border-bottom: 1px solid lightgray;">
-
-<td style="width: 400px; vertical-align: top;">HasBackupToPermission</td>
-
-<td style="width: 120px; vertical-align: top;">BIT</td>
-
-<td>_Determines if a user is able to write database backup files to this server._</td>
-
-</tr>
-
-</tbody>
-
-</table>
+|Name|Data Type|Description|
+| :------------ |:---------------| :-----|
+|ID|INT|_Auto-generated identity key column._|
+|DomainUserName|NVARCHAR(128)|_Full domain user name in convention Domain\User as identified by web application. A login for the same domain user should be created on SQL Server instance level (More info bellow *)._|
+|PrimaryOnlyHasSandboxDatabaseManagerAccessPermission|BIT|_Determines if a user has access to the Sandbox Database Manager web application. Does not hold any other permissions. Only considered if a particular server is marked as **IsPrimary = true**._|
+|PrimaryOnlyHasOverwriteBackupDestinationPermission|BIT|_Determines if a user can specify database backup file manually, SQL Server service account will have to be able to access provided path with write permissions. Only considered if a particular server is marked as **IsPrimary = true**._|
+|HasCopyAndSearchFromPermission|BIT|_Determines if a user is able to take copies and search databases hosted on this server, this is a prerequisite for HasBackupFromPermission as the server will not be listed on the database selection pages._|
+|HasBackupFromPermission|BIT|_Determines if a user is able to perform backups of databases hosted on this server._|
+|HasRestoreFromPermission|BIT|_Determines if a user is able to restore from backup files hosted on this server._|
+|HasRestoreToPermission|BIT|_Determines if a user is able to restore onto this server from backup files or use this server as a target for storing database copies  (More info bellow **)._|
+|HasBackupToPermission|BIT|_Determines if a user is able to write database backup files to this server._|
 
   * Regarding the existence of **DomainUserName**sas SQL Logins at SQL Server instance level. When a user has restored a database using Sandbox Database Manager tool he is considered an owner of that particular database copy. The ownership is only stored in **dbo.Databases** table while the database itself is owned by sa. This alone does not give the user any permissions on that database so after the restore process a special **dbo.AddUserToDatabase** store procedure is executed with **DatabaseName** and **DomainUserName** as values for **@DatabaseName** and **@DatabaseOwner** parameters. The procedure will try to locate a SQL Server login named as passed **@DatabaseOwner** parameter value and create a SQL user at database level with db_owner permissions (with deny backup database permission configured explicitly) so that the database owner has total freedom at database level. If a particular SQL Server instance if not part of domain or your organization is not using domain authentication on database servers the **dbo.AddUserToDatabase** can be manually customized to create some other database users based on passed **@DatabaseOwner** value, best practice here is to create a separate database schema and refer to a custom object/procedure from dbo schema so that the upgrade process does not destroy much of your customization work. ** If a user does not have **HasRestoreToPermission** permission He/She is not able to create database copies on a server. He/She can still however be given a database copy from another user by the use of **Transfer Ownership** function. Each database ownership transfer is logged in dbo.DatabaseOwnerTransfers table. User permissions are refreshed every 60 minutes, in order to get the changes immediately the web application needs to be restarted.  
 
