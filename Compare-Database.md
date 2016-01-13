@@ -1,4 +1,3 @@
-<h4>Compare Database</h4>
 Compare Database functionality will allow you to compare row data between two databases/snapshots on the same server.
 
 To use the functionality you need to navigate to Compare Database section where you will select a server and two databases/snapshots to compare (Depending on your permissions not all servers might be available). Using the available controls you may optionally limit the comparison to tables bellow specified row count or specify a comma separated table list to compare (the list can use partial table names). The comparison engine will run parallel threads and utilize hashing to find row data differences. Not all column types are compared and results is limited to 100 rows per table. After the comparison is complete and aggregated a final results report will be presented.
