@@ -1,4 +1,6 @@
-Sandbox Database Manager contains three sections of links that you may use to navigate within the tool ![guide1](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/guide11.jpg)  
+Sandbox Database Manager contains three sections of links that you may use to navigate within the tool 
+
+![guide1](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/guide11.jpg)  
 
 **1.** Monitoring pane with live readings from custom configured performance counters from various servers/locations, counter names are user interactive links taking you to detailed monitoring pane with performance chart regarding specific counter.
 
