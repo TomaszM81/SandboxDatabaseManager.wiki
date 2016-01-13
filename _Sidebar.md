@@ -1,6 +1,6 @@
 # My menu
 * [User Guide][User Guide]
-** [User Guide][User Guide]
+* * [User Guide][User Guide]
 * [Technical documentation][techdocs]
 * [User manual][usermanual]
 
