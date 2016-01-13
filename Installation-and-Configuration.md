@@ -50,9 +50,9 @@ Sandbox Database Manager database holds both tool configuration and user access 
 
 *   **SetRecoveryModelToSimpleDefault** - _determines if by default the restored databases should be altered to use simple recovery and have their log files shrunk._
 
-*   **VersionColumnSchemaTemplate -** _definition of additional columns being part of database listing grids on web app user interface, more info bellow._
+*   **VersionColumnSchemaTemplate** - _definition of additional columns being part of database listing grids on web app user interface, more info bellow._
 
-*   **VersionColumnUpdateStatementPart -** _partial update statement used to populate values for columns specified in **VersionColumnSchemaTemplate.**_
+*   **VersionColumnUpdateStatementPart** - _partial update statement used to populate values for columns specified in **VersionColumnSchemaTemplate.**_
 
 **Cutom restore database paths** 
 
@@ -116,11 +116,11 @@ Each counter must be represented as a separate Counter element with following at
 
 *   **ChartYAxisSufix** - _a string suffix to be added to the name of Y axis of the chart displayed by Sandbox Database Manager web app, empty string if not used_
 
-*   **DivideRawCounterValueBy** - _a custom integer value used to divide raw readings of performance counter values before reporting, can be used to convert units, _empty string if not ___used_____
+*   **DivideRawCounterValueBy** - _a custom integer value used to divide raw readings of performance counter values before reporting, can be used to convert units, empty string if not used_
 
-*   **LowWarningValue** - _a custom integer value to be used as a low warning threshold for counter values, if configured and retrieved counter value is lower than LowWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the counter value will be reported in red color on left pane of web tool making it easy to spot_, empty string if not used__
+*   **LowWarningValue** - _a custom integer value to be used as a low warning threshold for counter values, if configured and retrieved counter value is lower than LowWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the counter value will be reported in red color on left pane of web tool making it easy to spot, empty string if not used._
 
-*   **HighWarningValue** - _a custom integer value to be used as a high warning threshold for counter values, if configured and retrieved counter value is higher than HighWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the counter value will be reported in red color on left pane of web tool making it easy to spot_, _empty string if not used___
+*   **HighWarningValue** - _a custom integer value to be used as a high warning threshold for counter values, if configured and retrieved counter value is higher than HighWarningValue (the comparison will be made after division by DivideRawValueBy is applicable) the counter value will be reported in red color on left pane of web tool making it easy to spot_, _empty string if not used_
 
 _MonitoredFSRMQuotaList_ configuration section can be used to monitor quota free space of specific folders.  Folders must be configured with quota using [File Server Resource Manager](https://technet.microsoft.com/en-us/library/cc732431.aspx) Windows Server feature. The _FSRM quota monitoring _can be used if it is desired to restore all the non-critical sandbox databases in a specific folder under hard quota limit and at the same time keep all remaining ordinary databases unaffected by lack of free space caused by sandbox restores. _MonitoredFSRMQuotaList_ section with commented out sample entry:
 
