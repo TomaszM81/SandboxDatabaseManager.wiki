@@ -217,7 +217,7 @@ The _Web.config_ file of Sandbox Database Manager web app needs to include all d
 
 *   **MonitoredServerFriendlyNameForFreeSpace** - _here it is possible to specify **FriendlyName** of the monitored server entry from **MonitoredServersList** section. This will be used to display storage free space in target database server drop downs._
 
-*   **MonitoredServerCounterFriendlyNameForFreeSpace** - _here it is possible to specify__ counter/quota **FriendlyName** as defined in specific helper service configuration file (pointed by **MonitoredServerFriendlyNameForFreeSpace** entry). _This will be used to display storage free space in target database server drop downs.__
+*   **MonitoredServerCounterFriendlyNameForFreeSpace** - _here it is possible to specify__ counter/quota **FriendlyName** as defined in specific helper service configuration file (pointed by **MonitoredServerFriendlyNameForFreeSpace** entry). _This will be used to display storage free space in target database server drop downs._
 
 *   **CopyDatabaseNetworkSharePath** - _UNC path pointing to a location where Sandbox Database Manager will create/restore from/remove temporary database backup files. _
 
