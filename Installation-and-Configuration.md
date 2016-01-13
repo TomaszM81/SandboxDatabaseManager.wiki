@@ -1,5 +1,3 @@
-## **Installation**
-
 Sandbox Database Manager is composed of three separate components that require installation:
 
 *   Sandbox Database Manager web app
