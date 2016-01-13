@@ -272,7 +272,7 @@ Certain operations in Sandbox Database Manger (like database restore, kill conne
 
 ### **Search Data permissions.**
 
-The Sandbox Database Manger search data functionality does not use elevated permissions while executing sql select statement. Internally a special  _reader_ExecuteStatementProxy _login-less user is added to every database being subject of search operation, the special user is granted _db_datareader_ database role membership and the search statement is executed in context of that user (without the possibility to revert context).
+The Sandbox Database Manger search data functionality does not use elevated permissions while executing sql select statement. Internally a special  _reader_ExecuteStatementProxy_ login-less user is added to every database being subject of search operation, the special user is granted _db_datareader_ database role membership and the search statement is executed in context of that user (without the possibility to revert context).
 
 ### **Limiting access to specific databases at server level.**
 
