@@ -1,4 +1,8 @@
-_Personal Databases_ section list all your personal database copies (sandbox databases). Databases listed here are tied to your user allowing you to use some of the more invasive features like Tracking or Database Snapshots. To view all available options you simply need to expand the row by clicking on the green plus icon.   ![PersonalDatabases](http://sandboxdatabasemanager.com/wp-content/uploads/2015/11/PersonalDatabases.jpg)   For each of your personal databases you have an option to perform the following:
+_Personal Databases_ section list all your personal database copies (sandbox databases). Databases listed here are tied to your user allowing you to use some of the more invasive features like Tracking or Database Snapshots. To view all available options you simply need to expand the row by clicking on the green plus icon.   
+
+![PersonalDatabases](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/PersonalDatabases.jpg)   
+
+For each of your personal databases you have an option to perform the following:
 
 *   **Backup This Database...** - Shortcut to create a full backup of your personal database. Might be disabled if your are lacking permissions. 
 *   **Copy This Database...** - Shortcut to create a copy of your personal database.
