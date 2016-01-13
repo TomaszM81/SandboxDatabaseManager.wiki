@@ -62,7 +62,7 @@ The **RestorePathData** and **RestorePathLog** can be configured to reside unde
 
 The **VersionColumnSchemaTemplate** and** VersionColumnUpdateStatementPart** can be used to provide custom columns to be displayed on database listing grids of web application. Those custom columns can be used to present anything but best practice would be to retrieve your product specific database version making it very useful for end users. For example to get following output:   
 
-![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/hint.gif)
+![](https://github.com/mutobo/SandboxDatabaseManager/blob/master/ImagesForWiki/hint.jpg)
 
 Following values have been used for **VersionColumnSchemaTemplate** and **VersionColumnUpdateStatementPart** columns (provided here as update scripts ready to be executed)**:**
 
