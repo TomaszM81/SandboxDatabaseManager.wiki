@@ -134,7 +134,7 @@ Each quota folder entry must be represented as separate MonitoredFSRMQuota elem
 
 *   **FriendlyName** - _a name to be used by Sandbox Database Manager,  FriendlyName must be unique across all entries of MonitoredFSRMQuotaList + MonitoredCountersList_
 
-*   **DotNetFormatString** - __a custom .Net format string used to format quota value before displaying it on left pane of Sandbox Database Manager web app, empty string if not used__
+*   **DotNetFormatString** - _a custom .Net format string used to format quota value before displaying it on left pane of Sandbox Database Manager web app, empty string if not used_
 
 *   **ChartYAxisSufix** - _a string suffix to be added to the name of Y axis on the chart displayed by Sandbox Database Manager web app, empty string if not used_
 
